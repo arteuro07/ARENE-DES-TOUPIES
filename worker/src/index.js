@@ -44,7 +44,7 @@ export class ArenaRoom extends DurableObject {
   let seconds=0;
   if(type==="like"){const count=Math.max(1,Number(e.likeCount||e.count||1)),before=this.likes.get(uid)||0,total=before+count;this.likes.set(uid,total%RULES.likesCount);seconds=Math.floor(total/RULES.likesCount)*RULES.likesSeconds;}
   else if(type==="share")seconds=RULES.shareSeconds;
-  else if(type==="gift"){const coins=Math.max(0,Number(e.coins||e.diamondCount||0));seconds=coins<RULES.smallGiftCoins?RULES.smallGiftSeconds:Math.floor(coins/RULES.largeGiftStep)*RULES.largeGiftSeconds;}
+  else if(type==="gift"){const coins=Math.max(0,Number(e.coins||e.diamondCount||0));if(coins<=0)return;seconds=coins<RULES.smallGiftCoins?RULES.smallGiftSeconds:Math.floor(coins/RULES.largeGiftStep)*RULES.largeGiftSeconds;}
   if(seconds>0)p.boosts.push({id:crypto.randomUUID(),seconds,endTime:Date.now()+seconds*1000,kind:type});
  }
  tick(dt){
