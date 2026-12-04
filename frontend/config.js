@@ -1,1 +1,1 @@
-window.ARENA_CONFIG={API_URL:"https://arene-des-toupies-api.workers.dev"};
+window.ARENA_CONFIG={API_URL:"https://arene-des-toupies-api.papaeuro.workers.dev"};
