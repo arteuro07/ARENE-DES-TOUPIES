@@ -60,3 +60,5 @@ export class ArenaRoom extends DurableObject {
  broadcast(){const m=JSON.stringify({type:"state",state:this.snapshot()});for(const ws of this.ctx.getWebSockets())try{ws.send(m);}catch{}}
  async alarm(){this.tick(1/30);this.broadcast();await this.save();if(this.state.status==="playing")await this.ctx.storage.setAlarm(Date.now()+33);}
 }
+
+export class ArenaRoomV2 extends ArenaRoom {}
